@@ -1,0 +1,4 @@
+token_address,symbol,name,dex,market_cap,liquidity,volume_24h,volume_1h,price_change_24h,txns_24h,age_hours,lp_to_mc_ratio,momentum_score,url
+HpW4y8XUj7PK5npjbjwT7GH1J98ue7WjNB89xrhwpump,ACORN,Acorn By GSD,pumpswap,59516.0,23880.81,557220.04,75350.33,13.77,9838,2.4,0.40125025203306675,100,https://dexscreener.com/solana/cgmhpfwvwjemjzpxjzqfuft86xjzk6tjbqxzcze1qwxy
+H7yuUsX2DUudQ8gaykEbz5yUKkg1BJf9L8TfwQdHBAGS,SAYO,Sayo,meteora,68862.0,22599.77,532427.86,35741.95,7.35,6600,2.8,0.3281892771049345,100,https://dexscreener.com/solana/gcp6snwllqanjkawnsm6aja3rvvys6saqmroukygzv2v
+524eoQUY82k6nL8J8geyen7Q3kbecHSecUYQrt7xZ95b,DUMMY,DUMMY,raydium,40900.0,20322.57,381342.03,27742.78,-22.29,5599,7.3,0.4968843520782396,100,https://dexscreener.com/solana/cuezdqv4nmvda2brved3vfaz4ehvxgdfubtofsgcskky

@@ -1,0 +1,2 @@
+token_address,symbol,name,dex,market_cap,liquidity,volume_24h,volume_1h,price_change_24h,txns_24h,age_hours,lp_to_mc_ratio,momentum_score,url
+AoQGnPGXWHo9FfSVhPTmhJGvGXisEDwfaRPnDHHRpump,SVM,SVM Chain,pumpswap,78371.0,26807.5,148069.99,12703.38,48.57,1677,2.0,0.34205892485740896,93.8,https://dexscreener.com/solana/jd4vbkcymf8njdqymse8sw1zsdp4c7e8lmpqgki1plto
