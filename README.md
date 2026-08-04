@@ -65,17 +65,6 @@ The core error was procedural rather than mathematical: the score was designed, 
 
 ---
 
-## What the system does
-
-```
-Helius webhook (new token mint)
-   └─ DexScreener pair lookup
-       └─ NVF filter — 4-pass rejection (~98% of candidates)
-           └─ Audit: safety checks + ICI score
-               └─ Verdict: HOT / WATCH / AVOID
-                   └─ Position sizing against slippage tolerance
-                      └─ Trade log with P&L
-
 **Discover mode** — scanning new listings for candidates:
 
 \`\`\`
@@ -235,6 +224,17 @@ Large (£500)         |  0.19%      |  0.46%      | £2500 (5x) ✓
 \`\`\`
 
 ```
+
+## What the system does
+
+```
+Helius webhook (new token mint)
+   └─ DexScreener pair lookup
+       └─ NVF filter — 4-pass rejection (~98% of candidates)
+           └─ Audit: safety checks + ICI score
+               └─ Verdict: HOT / WATCH / AVOID
+                   └─ Position sizing against slippage tolerance
+                      └─ Trade log with P&L
 
 | Module | Purpose |
 |---|---|
