@@ -74,7 +74,166 @@ Helius webhook (new token mint)
            └─ Audit: safety checks + ICI score
                └─ Verdict: HOT / WATCH / AVOID
                    └─ Position sizing against slippage tolerance
-                       └─ Trade log with P&L
+                      └─ Trade log with P&L
+
+**Discover mode** — scanning new listings for candidates:
+
+\`\`\`
+================================================================================
+                                INSIDER PROTOCOL                                
+                   Scanning new Solana tokens for candidates                    
+================================================================================
+
+  [1/3] Fetching token profiles...       ✓ 30 retrieved
+  [2/3] 21 Solana tokens selected
+
+  [██████████████████████████████] 21/21
+  [3/3] Fetching pair data for 21 tokens... ✓ 35 pairs
+
+  Applying NVF filters...
+  [██████████████████████████████]
+
+🔍 CHECK 1: BASIC VIABILITY CHECKS
+ ✓ 0/35 passed (0.0%)
+  ✗ No tokens passed CHECK 1
+
+================================================================================
+                                 SCAN COMPLETE                                  
+================================================================================
+
+               0 candidates this scan — filters working correctly.              
+                     Token list refreshes every ~60 minutes.                    
+
+                          ↻  Try again in 30–60 minutes.                        
+\`\`\`
+
+## Example output
+
+**Audit mode** — full deep-dive risk scoring on a single token:
+
+\`\`\`
+================================================================================
+                                    🔍  AUDIT                                    
+================================================================================
+               
+Token: [REDACTED]               
+                           Time: 2026-08-04 11:50:15                            
+
+================================================================================
+                              PHASE 1: MARKET DATA                              
+================================================================================
+
+
+  ✓ $LOXI - LOXI
+  ✓ MC: $5,287,934 | LP: $340,959
+  ✓ Vol: $1,054,483
+  ✓ Txns: 1645B / 509S
+  ✓ Age: 59.6h
+
+================================================================================
+                               PHASE 2: MOMENTUM                                
+================================================================================
+
+
+  AC: 0.76 | LMI: 0.13 | HVR: 1.00
+  IVSD: 1.00 | S_ri: 0.60
+
+================================================================================
+                             PHASE 3: RISK ANALYSIS                             
+================================================================================
+
+📉 Insider Sell Pattern Detection:
+  ✓ LOW RISK (0.20)
+    • Buy activity dropped 50%+ in last hour
+
+📊 Volume:Liquidity Analysis:
+  ✓ Vol/Liq 3.1x - Healthy ratio
+  ✓ Vol/MC 0.2x - Normal volume
+
+================================================================================
+                                   ICI SCORE                                    
+================================================================================
+
+
+🎯 79.0/100 - 🟡 WATCH
+   MONITOR: Building momentum
+
+
+                                📊 ICI Breakdown:                                
+              Each metric contributes to final score of 79.0/100:               
+
+  Metric   Weight   Score    Description
+  ──────────────────────────────────────────────────────
+  AC       ×20      15.3     Buying vs selling pressure
+  LMI      ×15      1.9      Liquidity depth
+  HVR      ×15      15.0     Holder retention
+  IVSD     ×20      20.0     Pump/dump detection
+  Sybil    ×22      22.0     Assumes no clustering
+  S_ri     ×8       4.8      Sell pattern
+
+================================================================================
+                                     TIMING                                     
+================================================================================
+
+  🚨 Already pumping >30%
+     └─ Likely late entry
+
+================================================================================
+                                POSITION SIZING                                 
+================================================================================
+
+
+Current Liquidity: $340,959
+LP/MC Ratio: 6.4%
+
+Safe Position Sizes:
+Level        | Slippage   | Max GBP      
+--------------------------------------------------
+MINIMAL      |  0.5%      | £1347       
+LOW          |  1.0%      | £2694       
+MODERATE     |  3.0%      | £8081       
+HIGH         |  5.0%      | £13468      
+
+💡 Recommendation:
+   ✓ Good liquidity - £5-100 positions are safe
+
+================================================================================
+                     WHAT-IF SCENARIOS (If token pumps 5x)                      
+================================================================================
+
+Assuming: $5,287,934 → $26,439,670 (5x)
+Current LP: $340,959
+
+Scenario             | Entry Slip   | Exit Slip    | Net Gain        
+----------------------------------------------------------------------
+Current (£5)         |  0.00%      |  0.00%      | £25 (5x) ✓      
+Small (£50)          |  0.02%      |  0.05%      | £250 (5x) ✓     
+Medium (£100)        |  0.04%      |  0.09%      | £500 (5x) ✓     
+Large (£500)         |  0.19%      |  0.46%      | £2500 (5x) ✓    
+
+================================================================================
+                              FINAL RECOMMENDATION                              
+================================================================================
+
+  🟡 WATCH - MONITOR
+  Building momentum
+
+  Reasons to skip:
+    ✗ ICI 79.0 below 80 threshold
+
+  Positive factors (but not enough):
+    • IVSD 1.00 - clean price action
+
+================================================================================
+                                   CHECKLIST                                    
+================================================================================
+
+
+□ Chart: https://dexscreener.com/robinhood/[REDACTED]
+□ RugCheck: https://rugcheck.xyz/tokens/[REDACTED]
+□ Solscan: https://solscan.io/token/[REDACTED]
+\`\`\`
+
 ```
 
 | Module | Purpose |
