@@ -64,6 +64,16 @@ The rejection work in this system is done entirely by the binary safety checks �
 The core error was procedural rather than mathematical: the score was designed, weighted, and then *acted on* before it had been tested against its own outputs. Ten minutes of checking the distribution against the thresholds would have shown that a screen which never rejects is not a screen.
 
 ---
+## What the system does
+
+```
+Helius webhook (new token mint)
+   └─ DexScreener pair lookup
+       └─ NVF filter — 4-pass rejection (~98% of candidates)
+           └─ Audit: safety checks + ICI score
+               └─ Verdict: HOT / WATCH / AVOID
+                   └─ Position sizing against slippage tolerance
+                      └─ Trade log with P&L
 
 **Discover mode** — scanning new listings for candidates:
 
@@ -224,18 +234,6 @@ Large (£500)         |  0.19%      |  0.46%      | £2500 (5x) ✓
 \`\`\`
 
 ```
-
-## What the system does
-
-```
-Helius webhook (new token mint)
-   └─ DexScreener pair lookup
-       └─ NVF filter — 4-pass rejection (~98% of candidates)
-           └─ Audit: safety checks + ICI score
-               └─ Verdict: HOT / WATCH / AVOID
-                   └─ Position sizing against slippage tolerance
-                      └─ Trade log with P&L
-
 | Module | Purpose |
 |---|---|
 | `helius_webhook_server.py` | Listens for new Solana mints, forwards to filter |
